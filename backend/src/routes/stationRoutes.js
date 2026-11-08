@@ -12,6 +12,7 @@ import {
   validateObjectId,
   validateCreateStation
 } from '../middleware/validate.js';
+import { requireAdminKey } from '../middleware/auth.js';
 
 const router = express.Router();
 
@@ -20,9 +21,9 @@ router.get('/live/hyderabad', getLiveHyderabadStations);
 router.get('/', requireDB, getStations);
 router.get('/:id', validateObjectId('id'), getStationById);
 
-// Station mutations (Temporary development-level access; will be secured by verifyToken & requireAdmin in Phase 5)
-router.post('/', validateCreateStation, requireDB, createStation);
-router.put('/:id', validateObjectId('id'), requireDB, updateStation);
-router.delete('/:id', validateObjectId('id'), requireDB, deleteStation);
+// Protected station mutations (Admin API Key required)
+router.post('/', requireAdminKey, validateCreateStation, requireDB, createStation);
+router.put('/:id', requireAdminKey, validateObjectId('id'), requireDB, updateStation);
+router.delete('/:id', requireAdminKey, validateObjectId('id'), requireDB, deleteStation);
 
 export default router;
