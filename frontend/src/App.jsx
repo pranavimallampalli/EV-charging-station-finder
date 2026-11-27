@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { UserProvider } from './context/UserContext';
-import { StationProvider } from './context/StationContext';
+import { StationProvider } from './context/StationProvider';
 
 // Layout
 import { Navbar } from './components/layout/Navbar';
@@ -23,7 +23,7 @@ import './styles/pages.css';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <UserProvider>
         <StationProvider>
           <div className="app-container">

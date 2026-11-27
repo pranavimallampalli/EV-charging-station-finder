@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Wifi, WifiOff, PhoneCall, AlertTriangle, RefreshCw, BatteryLow, Shield, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Wifi, WifiOff, PhoneCall, RefreshCw, BatteryLow } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { useStations } from '../context/StationContext';
 import { StationCard } from '../components/stations/StationCard';

@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Car, Zap, Check, ArrowRight } from 'lucide-react';
+import { Zap, Check, ArrowRight } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { useStations } from '../context/StationContext';
-import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 
 const PRESET_VEHICLES = [
   { make: 'Tata Motors', model: 'Nexon EV', connector: 'CCS2', battery: '40.5 kWh', fastCharge: '50 kW DC' },
@@ -21,7 +20,7 @@ const CONNECTORS = ['CCS2', 'Type 2', 'CHAdeMO', 'GB/T', 'Standard AC'];
 export const VehicleSelectPage = () => {
   const navigate = useNavigate();
   const { vehicle, setVehicle } = useUser();
-  const { updateFilter, fetchStations } = useStations();
+  const { updateFilter } = useStations();
 
   const [selectedVehicle, setSelectedVehicle] = useState(vehicle || PRESET_VEHICLES[0]);
   const [selectedConnector, setSelectedConnector] = useState(vehicle?.connector || 'CCS2');

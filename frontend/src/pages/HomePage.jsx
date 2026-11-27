@@ -4,7 +4,6 @@ import { useUser } from '../context/UserContext';
 import { StationCard } from '../components/stations/StationCard';
 import { StationFilters } from '../components/stations/StationFilters';
 import { StationCardSkeleton } from '../components/stations/StationCardSkeleton';
-import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 import { AlertCircle, RotateCcw, MapPin, Zap, Navigation, Globe, Database, Info } from 'lucide-react';
 import { getStationDistance } from '../utils/distance';
 import { api } from '../services/api';
@@ -24,7 +23,6 @@ export const HomePage = () => {
   // Fetch live Hyderabad stations whenever user selects Hyderabad
   useEffect(() => {
     if (!isHyderabad) {
-      setLiveError(null);
       return;
     }
 
@@ -43,7 +41,7 @@ export const HomePage = () => {
           setLiveError(res?.message || 'Live Hyderabad stations are temporarily unavailable from the external data provider.');
           setLiveTab('demo');
         }
-      } catch (err) {
+      } catch {
         if (!isMounted) return;
         setLiveStations([]);
         setLiveError('Live Hyderabad stations are temporarily unavailable from the external data provider.');
@@ -112,7 +110,7 @@ export const HomePage = () => {
       if (b.distanceKm === null) return -1;
       return a.distanceKm - b.distanceKm;
     });
-  }, [rawList, isGpsActive, location?.coords]);
+  }, [rawList, isGpsActive, location]);
 
   return (
     <div>

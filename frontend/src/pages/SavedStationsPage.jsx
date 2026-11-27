@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { Heart, ArrowRight, Zap, BookmarkX } from 'lucide-react';
+import { Heart, Zap } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { useStations } from '../context/StationContext';
 import { StationCard } from '../components/stations/StationCard';
 
 export const SavedStationsPage = () => {
   const { savedStationIds } = useUser();
-  const { stations, loading } = useStations();
+  const { stations } = useStations();
 
   // Filter stations present in savedStationIds
   const savedStations = stations.filter((s) => savedStationIds.includes(s._id));

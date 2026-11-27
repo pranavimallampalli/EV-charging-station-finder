@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Heart, Zap, ArrowRight, Navigation } from 'lucide-react';
+import { MapPin, Heart, ArrowRight, Navigation } from 'lucide-react';
 import { AvailabilityBadge, ConnectorBadge } from '../common/Badge';
 import { useUser } from '../../context/UserContext';
 import { formatDistance } from '../../utils/distance';

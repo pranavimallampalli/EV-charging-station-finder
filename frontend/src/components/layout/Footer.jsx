@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Zap, ShieldCheck } from 'lucide-react';
+import { Zap } from 'lucide-react';
 
 export const Footer = () => {
   return (

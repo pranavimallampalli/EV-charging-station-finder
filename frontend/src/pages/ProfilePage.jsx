@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { User, Car, MapPin, Heart, Database, Trash2, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { Car, MapPin, Heart, Database, Trash2, ShieldCheck } from 'lucide-react';
 import { useUser } from '../context/UserContext';
 import { useStations } from '../context/StationContext';
 

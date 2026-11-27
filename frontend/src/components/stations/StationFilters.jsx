@@ -1,4 +1,4 @@
-import { Search, RotateCcw, Filter } from 'lucide-react';
+import { Search, RotateCcw } from 'lucide-react';
 import { useStations } from '../../context/StationContext';
 
 const CITIES = ['All', 'Bengaluru', 'Hyderabad', 'Mumbai', 'Delhi'];

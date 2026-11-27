@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { Zap, MapPin, ShieldCheck, ArrowRight, BatteryCharging, Sliders } from 'lucide-react';
-import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 
 export const WelcomePage = () => {
   return (

@@ -13,37 +13,72 @@ import {
 import { api } from '../services/api';
 import { useUser } from '../context/UserContext';
 import { AvailabilityBadge } from '../components/common/Badge';
-import { DisclaimerBanner } from '../components/common/DisclaimerBanner';
 import { getStationDistance, formatDistance } from '../utils/distance';
 
 export const StationDetailPage = () => {
   const { id } = useParams();
   const { isStationSaved, toggleSaveStation, location } = useUser();
 
-  const [station, setStation] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [fetchState, setFetchState] = useState({
+    loadedId: null,
+    station: null,
+    error: null
+  });
+  const [retryTrigger, setRetryTrigger] = useState(0);
 
-  const fetchDetail = async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await api.getStationById(id);
-      if (response && response.success && response.data) {
-        setStation(response.data);
-      } else {
-        setError('Station details could not be retrieved.');
-      }
-    } catch (err) {
-      setError(err.message || 'Error fetching station details.');
-    } finally {
-      setLoading(false);
-    }
-  };
+  // 1. Available strictly when the stored result belongs to the active route ID
+  const currentFetch = fetchState.loadedId === id ? fetchState : null;
+
+  // 2. Loading is true whenever data for the current route ID has not yet resolved
+  const loading = !currentFetch;
+
+  // 3. Station and error derived strictly from currentFetch, never from stale fetchState
+  const station = currentFetch?.station ?? null;
+  const error = currentFetch?.error ?? null;
 
   useEffect(() => {
-    fetchDetail();
-  }, [id]);
+    let isCurrent = true;
+
+    const loadStation = async () => {
+      try {
+        const response = await api.getStationById(id);
+        if (!isCurrent) return;
+
+        if (response && response.success && response.data) {
+          setFetchState({
+            loadedId: id,
+            station: response.data,
+            error: null
+          });
+        } else {
+          setFetchState({
+            loadedId: id,
+            station: null,
+            error: 'Station details could not be retrieved.'
+          });
+        }
+      } catch (err) {
+        if (!isCurrent) return;
+        setFetchState({
+          loadedId: id,
+          station: null,
+          error: err.message || 'Error fetching station details.'
+        });
+      }
+    };
+
+    loadStation();
+
+    return () => {
+      isCurrent = false; // Discards late/stale responses from previous IDs or retries
+    };
+  }, [id, retryTrigger]);
+
+  const handleRetry = () => {
+    // Invalidate currentFetch to enter loading state immediately and trigger re-fetch
+    setFetchState({ loadedId: null, station: null, error: null });
+    setRetryTrigger((prev) => prev + 1);
+  };
 
   const saved = station ? isStationSaved(station._id) : false;
   const distanceKm = location?.coords ? getStationDistance(location.coords, station) : null;
@@ -88,7 +123,7 @@ export const StationDetailPage = () => {
           <AlertTriangle className="state-icon" style={{ color: '#ef4444' }} />
           <h2 className="state-title">Station Not Found</h2>
           <p className="state-desc">{error || 'This station record is unavailable.'}</p>
-          <button type="button" className="btn btn-primary" onClick={fetchDetail}>
+          <button type="button" className="btn btn-primary" onClick={handleRetry}>
             <RotateCcw size={16} /> Try Again
           </button>
         </div>

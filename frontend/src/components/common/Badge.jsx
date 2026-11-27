@@ -8,7 +8,7 @@ export const AvailabilityBadge = ({ status, isLiveVerified = false }) => {
   }
 
   const norm = label.toLowerCase();
-  let className = 'badge-maintenance';
+  let className;
 
   if (norm === 'available' && isLiveVerified) {
     className = 'badge-available';
