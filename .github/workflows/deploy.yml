@@ -39,6 +39,10 @@ jobs:
       - name: Build frontend static bundle
         working-directory: frontend
         run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          VITE_BASE_PATH: '/EV-charging-station-finder/'
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL || secrets.VITE_API_BASE_URL || '' }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

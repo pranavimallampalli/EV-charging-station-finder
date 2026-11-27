@@ -214,9 +214,45 @@ const runTests = async () => {
         'Test 14 Failed: Server missing gracefulShutdown export.'
       );
 
+      // Test 15: Production Static Asset Serving (Unified Service)
+      console.log('\n--- Test 15: Production Static Asset Serving ---');
+      const rootRes = await fetch(`http://localhost:${PORT}/`);
+      const rootText = await rootRes.text();
+      const isHtml = rootRes.headers.get('content-type')?.includes('text/html');
+      assert(
+        rootRes.status === 200 && isHtml && rootText.includes('<div id="root">'),
+        'Test 15 Passed: Unified service serves compiled frontend index.html on root route.',
+        'Test 15 Failed: Root route did not deliver frontend index.html.'
+      );
+
+      // Test 16: SPA Route Fallback (Deep Linking / Client-side routing)
+      console.log('\n--- Test 16: SPA Route Fallback for Deep Links ---');
+      const spaRes = await fetch(`http://localhost:${PORT}/home`);
+      const spaText = await spaRes.text();
+      const isSpaHtml = spaRes.headers.get('content-type')?.includes('text/html');
+      assert(
+        spaRes.status === 200 && isSpaHtml && spaText.includes('<div id="root">'),
+        'Test 16 Passed: SPA fallback delivers index.html for client-side route (/home).',
+        'Test 16 Failed: SPA fallback failed for /home route.'
+      );
+
+      // Test 17: Unknown API routes return JSON error, not HTML
+      console.log('\n--- Test 17: Unknown API routes return JSON 404, not HTML ---');
+      const apiNotFoundRes = await fetch(`http://localhost:${PORT}/api/nonexistent-deep-endpoint`);
+      const apiContentType = apiNotFoundRes.headers.get('content-type') || '';
+      const apiNotFoundData = await apiNotFoundRes.json().catch(() => null);
+      assert(
+        apiNotFoundRes.status === 404 &&
+        apiContentType.includes('application/json') &&
+        apiNotFoundData?.success === false &&
+        apiNotFoundData?.error?.includes('Endpoint not found'),
+        'Test 17 Passed: Unknown /api/* routes return clean JSON 404 and never return frontend HTML.',
+        'Test 17 Failed: Unknown /api/* route did not return proper JSON 404 error.'
+      );
+
       console.log('\n=======================================');
       if (allPassed) {
-        console.log('✅ ALL 14 SECURITY & DEPLOYMENT CHECKS PASSED!');
+        console.log('✅ ALL 17 SECURITY, UNIFIED HOSTING & INTEGRATION CHECKS PASSED!');
       } else {
         console.error('❌ SOME CHECKS FAILED. PLEASE REVIEW LOGS.');
         process.exitCode = 1;

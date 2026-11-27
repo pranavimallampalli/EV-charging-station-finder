@@ -1,12 +1,11 @@
 services:
   - type: web
-    name: chargenear-api
+    name: chargenear
     runtime: node
     plan: free
     region: oregon
-    rootDir: backend
-    buildCommand: npm install
-    startCommand: npm start
+    buildCommand: npm --prefix frontend ci && npm --prefix frontend run build && npm --prefix backend ci
+    startCommand: npm --prefix backend start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
@@ -17,4 +16,3 @@ services:
         sync: false
       - key: ADMIN_API_KEY
         generateValue: true
-
